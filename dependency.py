@@ -1,5 +1,5 @@
 from fastapi import Depends, HTTPException, status
-from databse import get_connection
+from database import get_connection
 from fastapi.security import OAuth2PasswordBearer
 from auth import verify_token
 
