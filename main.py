@@ -1,9 +1,9 @@
 from fastapi import FastAPI, Depends,HTTPException , status
 from fastapi.security import OAuth2PasswordRequestForm
-from databse import init_db, get_connection
+from database import init_db, get_connection
 from model import UserRegister, UserResponse, TaskCreate, TaskResponse, TaskUpdate, DashboardResponse
 from auth import hash_password, verify_password, create_token, create_refresh_token, verify_refresh_token
-from dependecy import get_current_user
+from dependency import get_current_user
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
@@ -215,7 +215,7 @@ def get_dashboard(current_user:dict=Depends(get_current_user)):
                     FROM tasks
                     WHERE user_id = ?
                     AND due_date < ?
-                    AND completed = 0""", ((current_user["id"], today,)))
+                    AND completed = 0""", (current_user["id"], today,))
 
     over_due = cursor.fetchone()["overdue"]
 
